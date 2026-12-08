@@ -1,28 +1,4 @@
 {
-  "labels": [
-    {
-      "name": "priority:critical",
-      "present": false
-    },
-    {
-      "name": "priority:high",
-      "present": true,
-      "color": "d93f0b",
-      "description": "Core broken, data loss, or unsafe deploy"
-    },
-    {
-      "name": "priority:medium",
-      "present": true,
-      "color": "fbca04",
-      "description": "Incorrect under plausible conditions"
-    },
-    {
-      "name": "priority:low",
-      "present": true,
-      "color": "0e8a16",
-      "description": "Edge case, docs, or polish"
-    }
-  ],
   "version": 1,
   "owner": "jpvelasco",
   "repo": "redstone-rigger",
@@ -67,9 +43,7 @@
           {
             "parameters": {
               "allowed_merge_methods": [
-                "merge",
-                "squash",
-                "rebase"
+                "squash"
               ],
               "dismiss_stale_reviews_on_push": false,
               "require_code_owner_review": false,
