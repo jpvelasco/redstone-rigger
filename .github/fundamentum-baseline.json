@@ -1,0 +1,115 @@
+{
+  "labels": [
+    {
+      "name": "priority:critical",
+      "present": false
+    },
+    {
+      "name": "priority:high",
+      "present": true,
+      "color": "d93f0b",
+      "description": "Core broken, data loss, or unsafe deploy"
+    },
+    {
+      "name": "priority:medium",
+      "present": true,
+      "color": "fbca04",
+      "description": "Incorrect under plausible conditions"
+    },
+    {
+      "name": "priority:low",
+      "present": true,
+      "color": "0e8a16",
+      "description": "Edge case, docs, or polish"
+    }
+  ],
+  "version": 1,
+  "owner": "jpvelasco",
+  "repo": "redstone-rigger",
+  "branch": "main",
+  "files": null,
+  "settings": {
+    "delete_branch_on_merge": true,
+    "allow_squash_merge": true,
+    "allow_merge_commit": true,
+    "allow_rebase_merge": true
+  },
+  "security": {
+    "dependabot_alerts": true,
+    "automated_security_fixes": true,
+    "secret_scanning": true,
+    "push_protection": true,
+    "codeql_default_setup": true
+  },
+  "rulesets": {
+    "protect_main": {
+      "existed": true,
+      "body": {
+        "bypass_actors": [],
+        "conditions": {
+          "ref_name": {
+            "exclude": [],
+            "include": [
+              "~DEFAULT_BRANCH"
+            ]
+          }
+        },
+        "enforcement": "active",
+        "id": 17081792,
+        "name": "protect-main",
+        "rules": [
+          {
+            "type": "deletion"
+          },
+          {
+            "type": "non_fast_forward"
+          },
+          {
+            "parameters": {
+              "allowed_merge_methods": [
+                "merge",
+                "squash",
+                "rebase"
+              ],
+              "dismiss_stale_reviews_on_push": false,
+              "require_code_owner_review": false,
+              "require_extra_approval_for_unattributed_changes": true,
+              "require_last_push_approval": false,
+              "required_approving_review_count": 0,
+              "required_review_thread_resolution": true,
+              "required_reviewers": []
+            },
+            "type": "pull_request"
+          }
+        ],
+        "target": "branch"
+      }
+    },
+    "protect_version_tags": {
+      "existed": true,
+      "body": {
+        "bypass_actors": [],
+        "conditions": {
+          "ref_name": {
+            "exclude": [],
+            "include": [
+              "refs/tags/v*"
+            ]
+          }
+        },
+        "enforcement": "active",
+        "id": 17081793,
+        "name": "protect-version-tags",
+        "rules": [
+          {
+            "type": "deletion"
+          },
+          {
+            "type": "non_fast_forward"
+          }
+        ],
+        "target": "tag"
+      }
+    }
+  }
+}
