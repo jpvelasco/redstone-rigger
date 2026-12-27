@@ -82,7 +82,7 @@ The Minecraft server can be customized through environment variables in the `min
 - `MODE`: Gameplay mode (survival/creative/adventure)
 - `MOTD`: Server description shown in the client
 - `MAX_PLAYERS`: Maximum number of concurrent players
-- `MEMORY`: Server memory allocation (default: "2G")
+- `MEMORY`: Server memory allocation (default: "1G"). Choose a value that fits within the available memory on the node group's EC2 instances.
 - `ONLINE_MODE`: Enable/disable online mode verification
 - `ALLOW_NETHER`: Enable/disable Nether dimension
 - `ENABLE_COMMAND_BLOCK`: Enable/disable command blocks
